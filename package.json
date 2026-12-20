@@ -1,6 +1,6 @@
 {
   "name": "dsh-balance",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Live DeepSeek API balance above the account button in DeepSeek Harness, with an in-app settings page.",
   "author": "LunaVeL",
   "keywords": [

@@ -16,7 +16,7 @@ A third-party balance plugin for DeepSeek Harness (DSH). It shows your current D
 - **Sidebar balance**: shows the total balance above the account area at the bottom of the left sidebar. When granted credit is present, a second line shows that amount.
 - **Details on hover**: hover over the balance to see the total balance, topped-up balance, granted credit, last update time, and data source.
 - **Settings page**: under **Settings → Balance**, view the current source, balance breakdown, last update time, and error details, and save, replace, or clear the fallback API key.
-- **Refresh controls**: refresh immediately, or set the automatic refresh interval (15–3600 seconds; default 30 seconds).
+- **Display and refresh controls**: hide or restore the sidebar balance. Turning it off hides the sidebar entry immediately and pauses automatic refresh; manual refresh remains available on the settings page. The automatic refresh interval is configurable (15–3600 seconds; default 30 seconds).
 - **Two balance sources**: prefer the DeepSeek account session managed by DSH; when it is unavailable, query the official REST endpoint with an API key.
 - **Startup cache**: show the last successful cached result immediately and retry while DSH's account service is warming up.
 - **Lightweight**: no third-party runtime dependencies, no telemetry, analytics, or advertising, and no connections to third-party analytics services.
@@ -72,11 +72,10 @@ Uninstalling does not remove local plugin settings or the balance cache. To dele
 After installing and restarting DSH, the balance appears at the bottom of the left sidebar. Hover over it for details. Under **Settings → Balance**, you can:
 
 - view the current source, total balance, topped-up/granted breakdown, last update time, and error details;
-- use the **在侧栏显示余额** ("Show balance in sidebar") switch and set the automatic refresh interval (15–3600 seconds; default 30 seconds);
+- use the **在侧栏显示余额** ("Show balance in sidebar") switch to hide or restore the sidebar balance immediately; turning it off pauses automatic refresh;
+- set the automatic refresh interval (15–3600 seconds; default 30 seconds);
 - enter, replace, or clear the fallback API key;
 - click **立即刷新** ("Refresh now") to query the balance immediately.
-
-> In the current version, the **在侧栏显示余额** switch only stops scheduled queries; it does not hide the sidebar entry. See [Known limitations](#known-limitations).
 
 ### Balance sources and states
 
@@ -115,8 +114,8 @@ Local data lives under `$DSH_HOME` when set, or `~/.dsh` otherwise:
 
 - The host entry point is `lib/index.js`; the client entry point is `lib/client.js`. Settings and cache live under `DSH_HOME` when set, otherwise `~/.dsh`.
 - A query tries the DSH account service first, then the REST fallback. If the account service is not ready and no API key is available, the host retries after `400 / 800 / 1500 / 2500 / 4000` ms. It stays in the `loading` state during warm-up without replacing an existing cached result with empty data.
-- Automatic refresh runs on a host timer, with the interval clamped to 15–3600 seconds. Reading state also triggers a non-forced refresh when the data is older than 30 seconds and automatic refresh is enabled. The manual refresh route forces an immediate query.
-- The sidebar component reads local state every 1.2 seconds while the state is not `ok`, then every 10 seconds once it is stable. The settings page loads on mount and after each action; it does not continuously poll.
+- Automatic refresh runs on a host timer, with the interval clamped to 15–3600 seconds. While the sidebar display is enabled, reading state also triggers a non-forced refresh when the data is older than 30 seconds. Turning **在侧栏显示余额** ("Show balance in sidebar") off clears the timer and prevents state reads, settings changes, and startup from starting automatic queries; turning it back on triggers an immediate query. Manual refresh remains available while the display is off, forces an immediate query, and may continue warm-up retries.
+- While the sidebar display is enabled, the sidebar component reads local state every 1.2 seconds until the state is `ok`, then every 10 seconds. Turning the display off hides the balance immediately and stops polling. The settings page loads on mount and after each action; it does not continuously poll.
 - Local web routes:
 
   | Method | Path | Purpose |
@@ -127,7 +126,6 @@ Local data lives under `$DSH_HOME` when set, or `~/.dsh` otherwise:
 
 ## Known limitations
 
-- The **在侧栏显示余额** ("Show balance in sidebar") switch currently only stops scheduled queries. It does not hide the balance entry; manual refresh remains available on the settings page.
 - The plugin interface is currently available in Simplified Chinese only.
 - Only DeepSeek Harness Desktop `0.3.0-rc.4` has been verified.
 
