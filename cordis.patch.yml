@@ -1,0 +1,4 @@
+# dsh-balance bundle patch: 把一个 Loader 条目插进 profile 的层栈。
+- insert:
+    - id: dsh-balance
+      name: 'dsh-balance'
