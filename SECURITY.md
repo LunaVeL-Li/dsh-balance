@@ -10,7 +10,7 @@
 
 请优先使用 GitHub 的私密漏洞报告入口：
 
-<https://github.com/LunarStudio-Li/dsh-balance/security/advisories/new>
+<https://github.com/LunaVeL-Li/dsh-balance/security/advisories/new>
 
 如果该入口不可用，请只提交一个不包含利用细节和敏感数据的最小 issue，说明你想进行私密沟通。
 

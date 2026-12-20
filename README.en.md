@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.md)
 
-[![Check](https://github.com/LunarStudio-Li/dsh-balance/actions/workflows/check.yml/badge.svg)](https://github.com/LunarStudio-Li/dsh-balance/actions/workflows/check.yml)
+[![Check](https://github.com/LunaVeL-Li/dsh-balance/actions/workflows/check.yml/badge.svg)](https://github.com/LunaVeL-Li/dsh-balance/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 A third-party balance plugin for DeepSeek Harness (DSH). It shows your current DeepSeek account balance in the sidebar footer and adds a settings page under **Settings → Balance** for status, refresh controls, and credential configuration.
@@ -40,13 +40,13 @@ The commands below use macOS paths as an example. On other platforms, set `DSH_C
 2. Install into the `desktop` profile:
 
    ```sh
-   "$DSH_CLI" plugin --profile desktop add github:LunarStudio-Li/dsh-balance
+   "$DSH_CLI" plugin --profile desktop add github:LunaVeL-Li/dsh-balance
    ```
 
    Alternatively, clone the source and install from the local directory:
 
    ```sh
-   git clone https://github.com/LunarStudio-Li/dsh-balance.git
+   git clone https://github.com/LunaVeL-Li/dsh-balance.git
    cd dsh-balance
    "$DSH_CLI" plugin --profile desktop add "$PWD"
    ```

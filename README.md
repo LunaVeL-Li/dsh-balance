@@ -2,7 +2,7 @@
 
 [English](./README.en.md) | 简体中文
 
-[![Check](https://github.com/LunarStudio-Li/dsh-balance/actions/workflows/check.yml/badge.svg)](https://github.com/LunarStudio-Li/dsh-balance/actions/workflows/check.yml)
+[![Check](https://github.com/LunaVeL-Li/dsh-balance/actions/workflows/check.yml/badge.svg)](https://github.com/LunaVeL-Li/dsh-balance/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 一个面向 DeepSeek Harness（DSH）的第三方余额显示插件：在侧栏底部显示当前 DeepSeek 账户余额，并在 **设置 → 余额** 中提供状态查看、刷新与凭据配置。
@@ -40,13 +40,13 @@
 2. 安装到 `desktop` profile：
 
    ```sh
-   "$DSH_CLI" plugin --profile desktop add github:LunarStudio-Li/dsh-balance
+   "$DSH_CLI" plugin --profile desktop add github:LunaVeL-Li/dsh-balance
    ```
 
    也可以先克隆源码，再从本地目录安装：
 
    ```sh
-   git clone https://github.com/LunarStudio-Li/dsh-balance.git
+   git clone https://github.com/LunaVeL-Li/dsh-balance.git
    cd dsh-balance
    "$DSH_CLI" plugin --profile desktop add "$PWD"
    ```
