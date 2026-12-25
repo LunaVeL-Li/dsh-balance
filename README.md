@@ -23,7 +23,7 @@
 
 ## 环境要求
 
-- DeepSeek Harness 桌面版。当前已在 `0.3.0-rc.4` 上验证；其他版本尚未测试。
+- DeepSeek Harness 桌面版 0.2.3 或更新版本。当前已在 `0.3.0-rc.4` 上验证；其他版本尚未测试。
 - 插件使用 DSH 客户端插槽 `sidebar.footer.action` 和 `settings.section`。
 - 仅开发时需要 Node.js 22 或更新版本执行语法检查。
 
@@ -99,6 +99,8 @@
 
 dsh-balance 不收集遥测，也不包含第三方统计或广告组件。插件自身不会连接 DeepSeek 余额接口以外的网络地址：账号来源通过 DSH 宿主提供的账号服务读取；REST 来源仅在使用 API Key 时请求官方余额接口。
 
+本地 HTTP 路由显式声明 `auth: "required"`，只接受经过 DSH 宿主认证的请求；安装包同时通过 `engines.dsh` 要求 DSH 0.2.3 或更新版本。更早的 DSH 版本不会强制执行该路由认证策略，因此不受支持。
+
 本地数据位于 `$DSH_HOME`（未设置时为 `~/.dsh`）：
 
 | 文件 | 内容 | 说明 |
@@ -127,7 +129,7 @@ dsh-balance 不收集遥测，也不包含第三方统计或广告组件。插�
 ## 已知限制
 
 - 插件界面文案目前仅提供简体中文。
-- 仅 DeepSeek Harness 桌面版 `0.3.0-rc.4` 经过验证。
+- DSH 最低版本为 0.2.3（由 `engines.dsh` 声明）；目前仅在 DeepSeek Harness 桌面版 `0.3.0-rc.4` 上实测。
 
 ## 本地开发
 

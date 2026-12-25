@@ -21,4 +21,5 @@
 - 兜底 API Key 仅保存在宿主侧，发往前端的只有掩码。
 - 缓存文件只包含余额数字、币种、来源和更新时间。
 - 插件只访问 `https://api.deepseek.com/user/balance`。
+- 本地 HTTP 路由显式使用 DSH 的 `auth: "required"` 认证策略；`package.json` 的 `engines.dsh` 要求 DSH 0.2.3 或更新版本，避免旧版本忽略路由认证要求。
 - 这是本地桌面插件，DSH 的登录态和本地配置文件仍需要宿主账户的基本保护。

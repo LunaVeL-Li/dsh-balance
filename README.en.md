@@ -23,7 +23,7 @@ A third-party balance plugin for DeepSeek Harness (DSH). It shows your current D
 
 ## Requirements
 
-- DeepSeek Harness Desktop. Currently verified on `0.3.0-rc.4`; other versions have not been tested.
+- DeepSeek Harness Desktop 0.2.3 or newer. Currently verified on `0.3.0-rc.4`; other versions have not been tested.
 - Uses the DSH client slots `sidebar.footer.action` and `settings.section`.
 - Node.js 22 or newer is only needed for syntax checks during development.
 
@@ -99,6 +99,8 @@ After a successful query, the host stores the amounts, currency, source, and upd
 
 dsh-balance collects no telemetry and includes no third-party analytics or advertising components. Apart from using DSH's account service, the plugin itself makes no network requests other than the official DeepSeek balance endpoint; the REST endpoint is contacted only when an API key is available.
 
+The local HTTP routes explicitly declare `auth: "required"` and only accept requests authenticated by the DSH host. The package also requires DSH 0.2.3 or newer through `engines.dsh`: earlier releases do not enforce this route-authentication policy and are therefore unsupported.
+
 Local data lives under `$DSH_HOME` when set, or `~/.dsh` otherwise:
 
 | File | Contents | Notes |
@@ -127,7 +129,7 @@ Local data lives under `$DSH_HOME` when set, or `~/.dsh` otherwise:
 ## Known limitations
 
 - The plugin interface is currently available in Simplified Chinese only.
-- Only DeepSeek Harness Desktop `0.3.0-rc.4` has been verified.
+- The minimum DSH version is 0.2.3, as declared by `engines.dsh`; only DeepSeek Harness Desktop `0.3.0-rc.4` has actually been tested.
 
 ## Development
 
